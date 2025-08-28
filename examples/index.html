@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>@trans/components Demo</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    
+    .header h1 {
+      color: #1890ff;
+      margin-bottom: 10px;
+    }
+    
+    .header p {
+      color: #666;
+      font-size: 16px;
+    }
+    
+    .demo-section {
+      background: white;
+      padding: 30px;
+      margin-bottom: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    .demo-section h2 {
+      margin-top: 0;
+      color: #333;
+      border-bottom: 2px solid #1890ff;
+      padding-bottom: 10px;
+    }
+    
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin: 20px 0;
+    }
+    
+    .demo-item {
+      padding: 20px;
+      border: 1px solid #e8e8e8;
+      border-radius: 6px;
+      background: #fafafa;
+    }
+    
+    .demo-item h3 {
+      margin-top: 0;
+      color: #555;
+    }
+    
+    .controls {
+      margin: 15px 0;
+    }
+    
+    .controls label {
+      display: block;
+      margin: 5px 0;
+      font-weight: 500;
+    }
+    
+    .controls input, .controls select {
+      margin-left: 10px;
+      padding: 4px 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    
+    .log {
+      background: #2d3748;
+      color: #e2e8f0;
+      padding: 15px;
+      border-radius: 6px;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      max-height: 200px;
+      overflow-y: auto;
+      margin-top: 15px;
+    }
+    
+    .code-example {
+      background: #f6f8fa;
+      border: 1px solid #e1e4e8;
+      border-radius: 6px;
+      padding: 16px;
+      margin: 15px 0;
+      overflow-x: auto;
+    }
+    
+    .code-example pre {
+      margin: 0;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+    }
+    
+    .framework-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 12px;
+      border-radius: 12px;
+      color: white;
+      font-weight: bold;
+      margin-left: 10px;
+    }
+    
+    .react-badge {
+      background: #61dafb;
+      color: #000;
+    }
+    
+    .vue-badge {
+      background: #4fc08d;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>@trans/components</h1>
+      <p>将 React 和 Vue 组件转换为 Web Components，实现跨框架组件共享</p>
+    </div>
+
+    <div class="demo-section">
+      <h2>React 组件示例 <span class="framework-badge react-badge">React</span></h2>
+      
+      <div class="demo-grid">
+        <div class="demo-item">
+          <h3>React Button</h3>
+          <p>一个简单的 React 按钮组件转换示例</p>
+          
+          <react-button text="点击我" type="primary"></react-button>
+          
+          <div class="controls">
+            <label>
+              文本: <input type="text" id="button-text" value="点击我">
+            </label>
+            <label>
+              类型: 
+              <select id="button-type">
+                <option value="primary">Primary</option>
+                <option value="secondary">Secondary</option>
+              </select>
+            </label>
+            <label>
+              <input type="checkbox" id="button-disabled"> 禁用
+            </label>
+          </div>
+          
+          <div class="code-example">
+            <pre>&lt;react-button text="点击我" type="primary"&gt;&lt;/react-button&gt;</pre>
+          </div>
+          
+          <div class="log" id="button-log">事件日志将在这里显示...</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-section">
+      <h2>Vue 组件示例 <span class="framework-badge vue-badge">Vue</span></h2>
+      
+      <div class="demo-grid">
+        <div class="demo-item">
+          <h3>Vue Counter</h3>
+          <p>一个 Vue 计数器组件转换示例</p>
+          
+          <vue-counter initial-value="0" step="1"></vue-counter>
+          
+          <div class="controls">
+            <label>
+              初始值: <input type="number" id="counter-initial" value="0">
+            </label>
+            <label>
+              步长: <input type="number" id="counter-step" value="1">
+            </label>
+            <button onclick="resetCounter()">重置计数器</button>
+          </div>
+          
+          <div class="code-example">
+            <pre>&lt;vue-counter initial-value="0" step="1"&gt;&lt;/vue-counter&gt;</pre>
+          </div>
+          
+          <div class="log" id="counter-log">事件日志将在这里显示...</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-section">
+      <h2>跨框架使用示例</h2>
+      
+      <div class="demo-grid">
+        <div class="demo-item">
+          <h3>在 HTML 中使用</h3>
+          <div class="code-example">
+            <pre>&lt;!-- 原生 HTML --&gt;
+&lt;react-button text="React 按钮"&gt;&lt;/react-button&gt;
+&lt;vue-counter initial-value="5"&gt;&lt;/vue-counter&gt;
+
+&lt;script&gt;
+document.querySelector('react-button')
+  .addEventListener('click', (e) =&gt; {
+    console.log('按钮被点击了!', e.detail);
+  });
+&lt;/script&gt;</pre>
+          </div>
+        </div>
+
+        <div class="demo-item">
+          <h3>在 React 中使用</h3>
+          <div class="code-example">
+            <pre>function App() {
+  return (
+    &lt;div&gt;
+      &lt;react-button 
+        text="React 中的按钮" 
+        onClick={handleClick} 
+      /&gt;
+      &lt;vue-counter 
+        initialValue={10} 
+        onChange={handleChange} 
+      /&gt;
+    &lt;/div&gt;
+  );
+}</pre>
+          </div>
+        </div>
+
+        <div class="demo-item">
+          <h3>在 Vue 中使用</h3>
+          <div class="code-example">
+            <pre>&lt;template&gt;
+  &lt;div&gt;
+    &lt;react-button 
+      text="Vue 中的按钮" 
+      @click="handleClick" 
+    /&gt;
+    &lt;vue-counter 
+      :initial-value="10" 
+      @change="handleChange" 
+    /&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-section">
+      <h2>性能监控</h2>
+      
+      <div class="demo-item">
+        <h3>组件性能</h3>
+        <div>
+          <p>已注册的 Web Components: <span id="registered-count">0</span></p>
+          <p>页面加载时间: <span id="load-time">计算中...</span></p>
+          <p>内存使用情况: <span id="memory-usage">不支持</span></p>
+        </div>
+        
+        <button onclick="performanceTest()">运行性能测试</button>
+        <div class="log" id="performance-log">性能测试结果将在这里显示...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 加载转换后的组件 -->
+  <script type="module">
+    import '../dist/index.esm.js';
+    import './demo.js';
+  </script>
+</body>
+</html>
